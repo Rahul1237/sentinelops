@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: order-service
+  main:
+    banner-mode: off
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_schema: orders
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    schemas: orders
+    default-schema: orders
+    create-schemas: false
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: ${SERVER_PORT:8081}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+sentinelops:
+  environment: ${SENTINELOPS_ENV:unset}
+  bounded-context: commerce.orders
+  commerce:
+    inventory-base-url: ${INVENTORY_SERVICE_URL:http://localhost:8083}
+    payment-base-url: ${PAYMENT_SERVICE_URL:http://localhost:8082}
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] service=order-service correlation=%X{correlationId:-} %logger{36} - %msg%n"

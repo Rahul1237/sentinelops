@@ -1,0 +1,21 @@
+# Source of truth for local topic creation.
+# Columns: name partitions retention_ms
+# Keep this file aligned with com.sentinelops.common.messaging.PlatformTopics.
+# Dead-letter topics are part of the contract, not an afterthought.
+
+application-logs 6 259200000
+application-logs.dlq 3 1209600000
+application-metrics 6 86400000
+application-metrics.dlq 3 1209600000
+trace-events 6 259200000
+trace-events.dlq 3 1209600000
+service-health 3 86400000
+service-health.dlq 3 1209600000
+incident-signals 3 604800000
+incident-signals.dlq 3 1209600000
+incident-events 3 1209600000
+incident-events.dlq 3 1209600000
+recovery-events 3 1209600000
+recovery-events.dlq 3 1209600000
+order-events 3 604800000
+order-events.dlq 3 1209600000

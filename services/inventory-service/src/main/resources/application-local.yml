@@ -1,0 +1,22 @@
+# Local workstation only. Do not activate this profile in a shared environment.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sentinelops?currentSchema=inventory
+    username: inventory_app
+    password: inventory_local_dev
+    hikari:
+      maximum-pool-size: 10
+      pool-name: inventory-service
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: redis_local_dev
+
+sentinelops:
+  environment: local
+
+management:
+  endpoint:
+    health:
+      show-details: always

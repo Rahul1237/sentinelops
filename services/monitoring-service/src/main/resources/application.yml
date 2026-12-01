@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: monitoring-service
+  main:
+    banner-mode: off
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_schema: monitoring
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    schemas: monitoring
+    default-schema: monitoring
+    create-schemas: false
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: ${SERVER_PORT:8085}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+sentinelops:
+  environment: ${SENTINELOPS_ENV:unset}
+  bounded-context: platform.monitoring
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] service=monitoring-service correlation=%X{correlationId:-} %logger{36} - %msg%n"

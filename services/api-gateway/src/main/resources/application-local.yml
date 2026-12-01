@@ -1,0 +1,8 @@
+# Local workstation only. Do not activate this profile in a shared environment.
+sentinelops:
+  environment: local
+
+management:
+  endpoint:
+    health:
+      show-details: always

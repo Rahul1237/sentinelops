@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: oncall-service
+  main:
+    banner-mode: off
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_schema: oncall
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    schemas: oncall
+    default-schema: oncall
+    create-schemas: false
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: ${SERVER_PORT:8090}
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+sentinelops:
+  environment: ${SENTINELOPS_ENV:unset}
+  bounded-context: platform.oncall
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] service=oncall-service correlation=%X{correlationId:-} %logger{36} - %msg%n"

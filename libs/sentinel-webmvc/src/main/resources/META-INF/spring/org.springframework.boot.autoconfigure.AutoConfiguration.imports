@@ -1,0 +1,3 @@
+com.sentinelops.webmvc.SentinelWebMvcAutoConfiguration
+com.sentinelops.webmvc.LocalApiSecurityConfiguration
+com.sentinelops.webmvc.LockedApiSecurityConfiguration

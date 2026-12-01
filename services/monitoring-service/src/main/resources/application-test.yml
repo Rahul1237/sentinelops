@@ -1,0 +1,6 @@
+spring:
+  flyway:
+    create-schemas: true
+
+sentinelops:
+  environment: test

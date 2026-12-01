@@ -1,0 +1,4 @@
+# Credentials and downstream URLs come from the environment.
+# Start with SPRING_PROFILES_ACTIVE=prod and SENTINELOPS_ENV=prod.
+sentinelops:
+  environment: ${SENTINELOPS_ENV:unset}
